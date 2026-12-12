@@ -7,7 +7,7 @@ import inspect
 
 st.set_page_config(page_icon="📒",page_title="Academic Perfomance",layout="centered")
 
-st.header("Academic Perfomance 💻", width="stretch", text_alignment="center")
+st.header("Academic Performance 💻", width="stretch", text_alignment="center")
 st.markdown(
     """<p>El objetivo de este proyecto es elaborar un repositorio estructurado para el análisis del rendimiento académico y posterior visualización de datos.</p> <p>Librerías a usar: numpy, pandas, matplotlib, seaborn y streamlit.</p>
     <p>Cada salida estará acompañada de su código fuente.</p>
@@ -59,7 +59,7 @@ def generar_datos():
             "Alumnos": alumnos,
             "Id_Alumno": np.arange(1, len(alumnos) + 1),
             "Edad": edades,
-            "Aula": np.random.choice(["101", "102", "201", "202"], 
+            "Aula": np.random.choice(["101", "102", "201", "202"],
                                      size=len(alumnos)),
         }
     )
@@ -85,22 +85,22 @@ def generar_datos():
         df_dim_alumnos["Id_Alumno"],
         how="cross",
     )
-    df_fact_notas = pd.merge(df_fact_notas, 
-                             df_dim_cursos["Id_Curso"], 
+    df_fact_notas = pd.merge(df_fact_notas,
+                             df_dim_cursos["Id_Curso"],
                              how="cross")
-    df_fact_notas["Id_Nota"] = np.arange(1, 
+    df_fact_notas["Id_Nota"] = np.arange(1,
                                          len(df_fact_notas["Id_Fecha"]) + 1)
     df_fact_notas["Nota"] = np.clip(
-        np.random.normal(loc=13.2, 
-                         scale=3.4, 
-                         size=len(df_fact_notas)), 
-                         3, 
+        np.random.normal(loc=13.2,
+                         scale=3.4,
+                         size=len(df_fact_notas)),
+                         3,
                          20
     )
     df_fact_notas.loc[df_fact_notas["Nota"] < 5, "Nota"] = np.nan
     df_fact_notas.rename(
-        columns={"Id_Curso": "IdCurs", 
-                 "Id_Alumno": "Id_A"}, 
+        columns={"Id_Curso": "IdCurs",
+                 "Id_Alumno": "Id_A"},
                  inplace=True
     )
 
@@ -113,11 +113,11 @@ df_dim_calendario, df_dim_alumnos, df_dim_cursos, df_fact_notas = generar_datos(
 # Hacer merge
 @st.cache_data
 def hacer_merge(alumnos, cursos, notas):
-    return pd.merge(notas, alumnos, 
-                    left_on="Id_A", 
+    return pd.merge(notas, alumnos,
+                    left_on="Id_A",
                     right_on="Id_Alumno").merge(
-        cursos, 
-        left_on="IdCurs", 
+        cursos,
+        left_on="IdCurs",
         right_on="Id_Curso"
     )
 
@@ -193,9 +193,9 @@ with st.expander("Click para ver el contenido"):
 st.markdown("<h3>5. Pivotando Datos</h3>", unsafe_allow_html=True)
 with st.expander("Click para ver el contenido"):
     df_pivot = df_merge.pivot_table(
-        index="Alumnos", 
-        columns=["Curso"], 
-        values="Nota", 
+        index="Alumnos",
+        columns=["Curso"],
+        values="Nota",
         aggfunc="mean"
     )
 
@@ -217,21 +217,21 @@ with st.expander("Click para ver el contenido"):
                                             .isin(aulas_seleccionadas)]
             fig, ax = plt.subplots(figsize=(8, 5))
             sns.histplot(
-                df_hist_filtrado, 
-                x="Nota", 
-                bins=10, 
-                ax=ax, 
-                kde=True, 
+                df_hist_filtrado,
+                x="Nota",
+                bins=10,
+                ax=ax,
+                kde=True,
                 color="blue"
             )
             ax.set_title(
-                "Distribución de Notas", 
-                fontdict={"fontsize": 16, 
+                "Distribución de Notas",
+                fontdict={"fontsize": 16,
                           "fontweight": 800}
             )
-            ax.set_ylabel("Cantidad", 
+            ax.set_ylabel("Cantidad",
                           fontweight=700)
-            ax.set_xlabel("Notas", 
+            ax.set_xlabel("Notas",
                           fontweight=700)
             plt.tight_layout()
             st.pyplot(fig)
@@ -252,18 +252,18 @@ with st.expander("Click para ver el contenido"):
     @st.fragment
     def crear_boxviolinplot():
         fig, ax = plt.subplots(figsize=(8, 5))
-        sns.boxplot(df_merge, 
-                    x="Curso", 
-                    y="Nota", 
-                    ax=ax, 
+        sns.boxplot(df_merge,
+                    x="Curso",
+                    y="Nota",
+                    ax=ax,
                     color="steelblue")
         plt.xticks(rotation=60)
-        ax.set_ylabel("Notas", 
+        ax.set_ylabel("Notas",
                       fontweight=700)
-        ax.set_xlabel("Cursos", 
+        ax.set_xlabel("Cursos",
                       fontweight=700)
-        ax.set_title("Análisis de Notas por Curso", 
-                     fontweight=800, 
+        ax.set_title("Análisis de Notas por Curso",
+                     fontweight=800,
                      fontsize=16)
         plt.tight_layout()
         st.pyplot(fig)
@@ -271,16 +271,16 @@ with st.expander("Click para ver el contenido"):
 
         fig, ax = plt.subplots(figsize=(8, 5))
         sns.violinplot(
-            df_merge, 
-            x="Curso", 
-            y="Nota", 
-            inner="quartile", 
+            df_merge,
+            x="Curso",
+            y="Nota",
+            inner="quartile",
             color="steelblue"
         )
         plt.xticks(rotation=60)
-        ax.set_ylabel("Notas", 
+        ax.set_ylabel("Notas",
                       fontweight=700)
-        ax.set_xlabel("Cursos", 
+        ax.set_xlabel("Cursos",
                       fontweight=700)
         plt.tight_layout()
         st.pyplot(fig)
@@ -297,17 +297,17 @@ with st.expander("Click para ver el contenido"):
     @st.fragment
     def crear_heatmap():
         fig, ax = plt.subplots(figsize=(8, 8))
-        sns.heatmap(df_pivot, 
-                    ax=ax, 
-                    cmap="RdYlGn", 
-                    fmt=".1f", 
+        sns.heatmap(df_pivot,
+                    ax=ax,
+                    cmap="RdYlGn",
+                    fmt=".1f",
                     annot=True)
-        ax.set_title("Mapa de calor (Alumnos por Curso)", 
-                     fontweight=800, 
+        ax.set_title("Mapa de calor (Alumnos por Curso)",
+                     fontweight=800,
                      fontsize=16)
-        ax.set_xlabel("Cursos", 
+        ax.set_xlabel("Cursos",
                       fontweight=700)
-        ax.set_ylabel("Alumnos", 
+        ax.set_ylabel("Alumnos",
                       fontweight=700)
         plt.tight_layout()
         st.pyplot(fig)
@@ -322,9 +322,9 @@ with st.expander("Click para ver el contenido"):
     @st.fragment
     def crear_lineplot():
         aulas_selecionadas2 = st.multiselect(
-            "Seleciona Aula", 
-            options=aulas, 
-            default=aulas, 
+            "Seleciona Aula",
+            options=aulas,
+            default=aulas,
             key="Filtro_aulas_line"
         )
         if aulas_selecionadas2:
@@ -337,17 +337,17 @@ with st.expander("Click para ver el contenido"):
                 .reset_index()
             )
             fig, ax = plt.subplots(figsize=(8, 5))
-            sns.lineplot(df_tiempo, 
-                         x="Id_Fecha", 
-                         y="Nota", 
+            sns.lineplot(df_tiempo,
+                         x="Id_Fecha",
+                         y="Nota",
                          ax=ax)
             plt.xticks(rotation=90)
-            ax.set_title("Tendencia de Notas", 
-                         fontsize=16, 
+            ax.set_title("Tendencia de Notas",
+                         fontsize=16,
                          fontweight=800)
-            ax.set_xlabel("Fechas", 
+            ax.set_xlabel("Fechas",
                           fontweight=700)
-            ax.set_ylabel("Notas", 
+            ax.set_ylabel("Notas",
                           fontweight=700)
             plt.tight_layout()
             st.pyplot(fig)
@@ -364,26 +364,22 @@ with st.expander("Click para ver el contenido"):
     @st.fragment
     def crear_barplot():
         df_ranking = (
-            df_merge.groupby("Alumnos", sort=True)
-            .agg({"Nota": "mean"})
-            .sort_values(by="Nota", ascending=False)
-            .head(10)
-        )
+            df_merge.groupby("Alumnos", sort=True).agg({"Nota": "mean"}).sort_values(by="Nota", ascending=False).head(10))
         fig, ax = plt.subplots(figsize=(8, 5))
         sns.barplot(
-            df_ranking, 
-            orient="h", 
-            y="Alumnos", 
-            x="Nota", 
-            ax=ax, 
+            df_ranking,
+            orient="h",
+            y="Alumnos",
+            x="Nota",
+            ax=ax,
             color="steelblue"
         )
-        ax.set_title("Top 10 Promedio Ponderado", 
-                     fontsize=16, 
+        ax.set_title("Top 10 Promedio Ponderado",
+                     fontsize=16,
                      fontweight=800)
-        ax.set_xlabel("Notas", 
+        ax.set_xlabel("Notas",
                       fontweight=700)
-        ax.set_ylabel("Alumnos", 
+        ax.set_ylabel("Alumnos",
                       fontweight=700)
         plt.tight_layout()
         st.pyplot(fig)
@@ -404,18 +400,18 @@ with st.expander("Click para ver el contenido"):
             .reset_index()
         )
 
-        sns.regplot(df_regplot, 
-                    x="Nota", 
-                    y="Edad", 
-                    ax=ax, 
-                    logx=True, 
+        sns.regplot(df_regplot,
+                    x="Nota",
+                    y="Edad",
+                    ax=ax,
+                    logx=True,
                     color="steelblue")
-        ax.set_title("Edad vs Nota", 
-                     fontsize=16, 
+        ax.set_title("Edad vs Nota",
+                     fontsize=16,
                      fontweight=800)
-        ax.set_xlabel("Notas", 
+        ax.set_xlabel("Notas",
                       fontweight=700)
-        ax.set_ylabel("Edad", 
+        ax.set_ylabel("Edad",
                       fontweight=700)
         plt.tight_layout()
         st.pyplot(fig)
@@ -432,16 +428,16 @@ with st.expander("Click para ver el contenido"):
     @st.fragment
     def crear_countplot():
         aulas_selecionadas3 = st.multiselect(
-            "Selecciona Aula", 
-            options=aulas, 
-            default=aulas, 
+            "Selecciona Aula",
+            options=aulas,
+            default=aulas,
             key="Filtro_countplot"
         )
 
         if aulas_selecionadas3:
             df_merge["Estado"] = np.where(
-                df_merge["Nota"] >= 13, 
-                "Aprobado", 
+                df_merge["Nota"] >= 13,
+                "Aprobado",
                 "Desaprobado"
             )
             fig, ax = plt.subplots(figsize=(8, 5))
@@ -454,12 +450,12 @@ with st.expander("Click para ver el contenido"):
             )
             plt.xticks(rotation=60)
             plt.tight_layout()
-            ax.set_title("Aprobados vs Desaprobados", 
-                         fontsize=16, 
+            ax.set_title("Aprobados vs Desaprobados",
+                         fontsize=16,
                          fontweight=800)
-            ax.set_xlabel("Cursos", 
+            ax.set_xlabel("Cursos",
                           fontweight=700)
-            ax.set_ylabel("Conteo", 
+            ax.set_ylabel("Conteo",
                           fontweight=700)
             st.pyplot(fig)
             plt.close(fig)
