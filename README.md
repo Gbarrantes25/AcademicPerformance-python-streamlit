@@ -206,9 +206,9 @@ st.expander("Ver código fuente de esta sección").code(
 </details>
 
 ## 👤 Autor
-Giancarlo Barrantes
+Giancarlo Barrantes Llanos
 
-Business Intelligence Developer | Power BI Specialist
+Business Intelligence Developer | Data Analyst
 
 
 <a href="https://www.linkedin.com/in/gb25"><img width="70" height="20" alt="image" src="https://github.com/user-attachments/assets/e0d69586-c6f9-4f66-9a3d-bc8dfa146463" /></a>
